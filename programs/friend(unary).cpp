@@ -1,0 +1,33 @@
+#include<iostream>
+using namespace std;
+class unary
+{
+	public:
+	int x,y,z;
+	void get()
+	{
+		x = 10;
+		y = 24;
+		z = 26;
+	}
+	void show()
+	{
+		cout <<"x="<<x<<endl;
+		cout <<"y="<<y<<endl;
+		cout <<"z="<<z;
+	}
+	friend void operator ++(unary &u);
+};
+	void operator ++(unary &u)
+	{
+		u.x=++u.x;
+		u.y=++u.y;
+		u.z=++u.z;
+	}
+int main()
+{
+	unary u;
+	u.get();
+	++u;
+	u.show();
+}
